@@ -77,7 +77,7 @@ html{scroll-padding-top:9rem} .prose-custom h2{scroll-margin-top:0!important}hea
 </style>
 <script>
 const ai='BACCABCBABCAABBBCABC';
-const official='BACCAACBABCAABABCABC';
+const official='BACBAACBABCAABABCABC';
 function compare(p,key){return Array.from(key,(v,i)=>p[i]===v).filter(Boolean).length}
 window.addEventListener('DOMContentLoaded',()=>{
 const $=id=>document.getElementById(id), quiz=$('quiz'),fields=[...quiz.querySelectorAll('fieldset')],valid=/^[ABC]{20}$/.test(official);
@@ -176,10 +176,10 @@ quiz.addEventListener('change',update);window.addEventListener('pageshow',update
 06–10    B  C  B  A  B
 11–15    C  A  A  B  B
 16–20    B  C  A  B  C</pre><button id="copy">复制 20 个答案</button><h3>哪些题最有把握？</h3><div><span class="star s5">★★★★★</span>　4 题：2、14、16、20</div><div><span class="star s4">★★★★☆</span>　6 题：6、8、9、12、13、19</div><div><span class="star s3">★★★☆☆</span>　4 题：1、7、11、15</div><div><span class="star s2">★★☆☆☆</span>　4 题：3、4、17、18</div><div><span class="star s1">★☆☆☆☆</span>　2 题：5、10</div><h3>答案分布</h3><div>A　<progress max="20" value="6"></progress>　6 题 · 30%</div><div>B　<progress max="20" value="8"></progress>　8 题 · 40%</div><div>C　<progress max="20" value="6"></progress>　6 题 · 30%</div><p>第 14 到 16 题连选三个 B。我把它们留了下来，没为了让字母分布好看而改答案。</p></details>
-<h2 id="chance">跟随机猜比呢？</h2><p>每道题从三个选项里等概率随机选一个，平均能答对 20 ÷ 3 ≈ 6.67 题，折合 <strong>10 分</strong>。这是反复随机作答的平均值，不是每次都能拿到的分数。单次超过 10 分，也不足以证明这套方法稳定有效。</p><p>我最想看的是第 15、16 题：AI 用第 16 题猜第 15 题，又用第 15 题解释第 16 题。听起来挺顺，可万一两道题的干扰项也能互相照应呢？</p><p><strong>成绩公布：AI 答对 18 / 20 题，正确率 90%，得分 27 / 30。</strong> 四道五星题全对，连两道只给了一星的题也猜中了。光看这套卷子，还说不准星级有多可靠。</p><details class="box"><summary>查看标准答案和两道错题</summary><pre>01–05    B  A  C  C  A
+<h2 id="chance">跟随机猜比呢？</h2><p>每道题从三个选项里等概率随机选一个，平均能答对 20 ÷ 3 ≈ 6.67 题，折合 <strong>10 分</strong>。这是反复随机作答的平均值，不是每次都能拿到的分数。单次超过 10 分，也不足以证明这套方法稳定有效。</p><p>我最想看的是第 15、16 题：AI 用第 16 题猜第 15 题，又用第 15 题解释第 16 题。听起来挺顺，可万一两道题的干扰项也能互相照应呢？</p><p><strong>成绩公布：AI 答对 17 / 20 题，正确率 85%，得分 25.5 / 30。</strong> 四道五星题全对，连两道只给了一星的题也猜中了。光看这套卷子，还说不准星级有多可靠。</p><details class="box"><summary>查看标准答案和三道错题</summary><pre>01–05    B  A  C  B  A
 06–10    A  C  B  A  B
 11–15    C  A  A  B  A
-16–20    B  C  A  B  C</pre><p><strong>第 6 题：AI 选 B，正确答案 A。</strong>看到下一题出现秘书，AI 就猜来电是为了预约见面。实际上，打电话的人是来求职的。</p><p><strong>第 15 题：AI 选 B，正确答案 A。</strong>还真让 AI 猜中了“合作”，但没猜中怎么合作。教授推荐的是小组研究，不是两人结对。第 16 题选对了，也没能帮它分清这两种方式。</p></details><p>两道错题的正确选项恰好都是 AI 当时的备选。算分当然只认第一选择。至于开头听说的 76%，这次有题干，试卷也不同，两个数字不能直接比。</p></div></article>
+16–20    B  C  A  B  C</pre><p><strong>第 4 题：AI 选 C，正确答案 B。</strong>AI 猜两人在谈改衣服，但题目里并没有改袖长或收裤脚的线索。两人的关系是销售员和顾客。</p><p><strong>第 6 题：AI 选 B，正确答案 A。</strong>看到下一题出现秘书，AI 就猜来电是为了预约见面。实际上，打电话的人是来求职的。</p><p><strong>第 15 题：AI 选 B，正确答案 A。</strong>还真让 AI 猜中了“合作”，但没猜中怎么合作。教授推荐的是小组研究，不是两人结对。第 16 题选对了，也没能帮它分清这两种方式。</p></details><p>三道错题的正确选项恰好都是 AI 当时的备选。算分当然只认第一选择。至于开头听说的 76%，这次有题干，试卷也不同，两个数字不能直接比。</p></div></article>
 
             
             <aside class="lg:w-1/4 shrink-0 hidden lg:block">
