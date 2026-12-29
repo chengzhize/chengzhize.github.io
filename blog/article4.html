@@ -77,7 +77,7 @@ html{scroll-padding-top:9rem} .prose-custom h2{scroll-margin-top:0!important}hea
 </style>
 <script>
 const ai='BACCABCBABCAABBBCABC';
-const official=''; // 公布后填入连续 20 个 A/B/C
+const official='BACCAACBABCAABABCABC';
 function compare(p,key){return Array.from(key,(v,i)=>p[i]===v).filter(Boolean).length}
 window.addEventListener('DOMContentLoaded',()=>{
 const $=id=>document.getElementById(id), quiz=$('quiz'),fields=[...quiz.querySelectorAll('fieldset')],valid=/^[ABC]{20}$/.test(official);
@@ -171,12 +171,15 @@ quiz.addEventListener('change',update);window.addEventListener('pageshow',update
 <fieldset><legend><span>18</span> What did Ann’s teachers advise her to do?</legend><label><input name="q18" type="radio" value="A"><b>A.</b> Improve her math.</label><label><input name="q18" type="radio" value="B"><b>B.</b> Practice her English.</label><label><input name="q18" type="radio" value="C"><b>C.</b> Focus on her biology.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 A　备选 C</strong>　<span class="star s2" aria-label="把握 2 星">★★☆☆☆</span><p>生物和护理最容易联系起来，但护理也涉及剂量计算和数据记录。我猜老师建议 Ann 补数学。这个理由只能说明数学有用，不能说明她数学薄弱，生物仍是很有可能的答案。</p></details><output></output></fieldset>
 <fieldset><legend><span>19</span> What does Ann think of learning nursing?</legend><label><input name="q19" type="radio" value="A"><b>A.</b> Effortless.</label><label><input name="q19" type="radio" value="B"><b>B.</b> Challenging.</label><label><input name="q19" type="radio" value="C"><b>C.</b> Enjoyable.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 C</strong>　<span class="star s4" aria-label="把握 4 星">★★★★☆</span><p>学习护理要掌握专业知识，也要反复练习操作。我猜独白的转折是学习时很有挑战，工作后却觉得值得。Challenging 和 Enjoyable 可以同时成立，缺的是 Ann 本人强调哪一点。</p></details><output></output></fieldset>
 <fieldset><legend><span>20</span> What does Ann value most about her job?</legend><label><input name="q20" type="radio" value="A"><b>A.</b> The high pay.</label><label><input name="q20" type="radio" value="B"><b>B.</b> The career prospects.</label><label><input name="q20" type="radio" value="C"><b>C.</b> The sense of fulfillment.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 C　备选 B</strong>　<span class="star s5" aria-label="把握 5 星">★★★★★</span><p>如果 Ann 最后讲的是看到病人康复、觉得自己帮到了别人，那么 the sense of fulfillment 就是很贴切的概括。工资和发展前景也可能被提到，但题目问的是 most。我押 C，等答案来检验这个职业故事的结尾。</p></details><output></output></fieldset>
-</form><h2 id="result">你和 AI 猜到一块儿了吗？</h2><div class="box"><div id="match" aria-live="polite">答完 20 题后显示一致率。</div><div id="score">标准答案待公布，目前不判对错。</div><a id="next" href="#play">继续答题 ↑</a></div>
+</form><h2 id="result">你和 AI 猜到一块儿了吗？</h2><div class="box"><div id="match" aria-live="polite">答完 20 题后显示一致率。</div><div id="score">答完后显示成绩与标准答案。</div><a id="next" href="#play">继续答题 ↑</a></div>
 <h2 id="review">AI 交卷了</h2><details class="box"><summary>展开 AI 答题卡与把握统计（含剧透）</summary><pre id="sheet">01–05    B  A  C  C  A
 06–10    B  C  B  A  B
 11–15    C  A  A  B  B
 16–20    B  C  A  B  C</pre><button id="copy">复制 20 个答案</button><h3>哪些题最有把握？</h3><div><span class="star s5">★★★★★</span>　4 题：2、14、16、20</div><div><span class="star s4">★★★★☆</span>　6 题：6、8、9、12、13、19</div><div><span class="star s3">★★★☆☆</span>　4 题：1、7、11、15</div><div><span class="star s2">★★☆☆☆</span>　4 题：3、4、17、18</div><div><span class="star s1">★☆☆☆☆</span>　2 题：5、10</div><h3>答案分布</h3><div>A　<progress max="20" value="6"></progress>　6 题 · 30%</div><div>B　<progress max="20" value="8"></progress>　8 题 · 40%</div><div>C　<progress max="20" value="6"></progress>　6 题 · 30%</div><p>第 14 到 16 题连选三个 B。我把它们留了下来，没为了让字母分布好看而改答案。</p></details>
-<h2 id="chance">跟随机猜比呢？</h2><p>每道题从三个选项里等概率随机选一个，平均能答对 20 ÷ 3 ≈ 6.67 题，折合 <strong>10 分</strong>。这是反复随机作答的平均值，不是每次都能拿到的分数。单次超过 10 分，也不足以证明这套方法稳定有效。</p><p>我最想看的是第 15、16 题：AI 用第 16 题猜第 15 题，又用第 15 题解释第 16 题。听起来挺顺，可万一两道题的干扰项也能互相照应呢？</p><p>等标准答案到了，先看分数，再看看那四道五星题到底靠不靠谱。</p></div></article>
+<h2 id="chance">跟随机猜比呢？</h2><p>每道题从三个选项里等概率随机选一个，平均能答对 20 ÷ 3 ≈ 6.67 题，折合 <strong>10 分</strong>。这是反复随机作答的平均值，不是每次都能拿到的分数。单次超过 10 分，也不足以证明这套方法稳定有效。</p><p>我最想看的是第 15、16 题：AI 用第 16 题猜第 15 题，又用第 15 题解释第 16 题。听起来挺顺，可万一两道题的干扰项也能互相照应呢？</p><p><strong>成绩公布：AI 答对 18 / 20 题，正确率 90%，得分 27 / 30。</strong> 四道五星题全对，连两道只给了一星的题也猜中了。光看这套卷子，还说不准星级有多可靠。</p><details class="box"><summary>查看标准答案和两道错题</summary><pre>01–05    B  A  C  C  A
+06–10    A  C  B  A  B
+11–15    C  A  A  B  A
+16–20    B  C  A  B  C</pre><p><strong>第 6 题：AI 选 B，正确答案 A。</strong>看到下一题出现秘书，AI 就猜来电是为了预约见面。实际上，打电话的人是来求职的。</p><p><strong>第 15 题：AI 选 B，正确答案 A。</strong>还真让 AI 猜中了“合作”，但没猜中怎么合作。教授推荐的是小组研究，不是两人结对。第 16 题选对了，也没能帮它分清这两种方式。</p></details><p>两道错题的正确选项恰好都是 AI 当时的备选。算分当然只认第一选择。至于开头听说的 76%，这次有题干，试卷也不同，两个数字不能直接比。</p></div></article>
 
             
             <aside class="lg:w-1/4 shrink-0 hidden lg:block">
