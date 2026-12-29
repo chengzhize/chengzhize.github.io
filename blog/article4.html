@@ -71,14 +71,21 @@
         }
     </style>
 <style>
-html{scroll-padding-top:9rem} .prose-custom h2{scroll-margin-top:0!important}header nav ul{flex-wrap:wrap}article{overflow-wrap:anywhere}fieldset,.box,.bar{background:white;border:1px solid #dbe3ef;border-radius:14px;margin:1.3rem 0;padding:1.1rem;min-width:0}fieldset{padding-top:.6rem;margin-top:2rem}legend{font-weight:600;padding:0 .4rem;max-width:100%}legend span,.bar a,#next,summary,button{color:#1d4ed8;font-weight:500}label{display:flex;align-items:baseline;gap:.6em;cursor:pointer;padding:.7rem;border-radius:8px;margin:.25rem 0;background:#f5f7fa;border:1px solid transparent}input,progress{accent-color:#2563eb;flex:none}label:has(:checked){border-color:#3b82f6;background:#e4efff}button{border-radius:8px;padding:.45rem .7rem;background:#eff6ff;font-size:.9rem}button:hover{filter:brightness(.94)}summary{padding:.7rem 0;cursor:pointer}.analysis p{margin:.6rem 0 0;line-height:1.9}.bar,.tools{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.bar{position:sticky;top:80px;z-index:10;justify-content:space-between;padding:.5rem .8rem;box-shadow:0 4px 10px #1231;font-size:.9rem}.star{letter-spacing:1px;color:#b45309}.s5{color:#047857}.s4{color:#2563eb}.s1{color:#be123c}progress{width:38%}#match{font-size:1.12rem;font-weight:600}#score{margin:.6rem 0}#read{position:fixed;top:0;left:0;height:3px;background:#3b82f6;z-index:60}output:not(:empty){display:block;font-weight:600;margin-top:.7rem;padding:.6rem .75rem;border-left:3px solid #3b82f6;background:#3b82f612;border-radius:5px;line-height:1.8}#sheet{font-size:clamp(.82rem,3.4vw,1rem)}
+html{scroll-padding-top:9rem} .prose-custom h2{scroll-margin-top:0!important}header nav ul{flex-wrap:wrap}article{overflow-wrap:anywhere}fieldset,.box,.bar{background:white;border:1px solid #dbe3ef;border-radius:14px;margin:1.3rem 0;padding:1.1rem;min-width:0}fieldset{padding-top:.6rem;margin-top:2rem}legend{font-weight:600;padding:0 .4rem;max-width:100%}legend span,.bar a,#next,summary,button{color:#1d4ed8;font-weight:500}label{display:flex;align-items:baseline;gap:.6em;cursor:pointer;padding:.7rem;border-radius:8px;margin:.25rem 0;background:#f5f7fa;border:1px solid transparent}input,progress{accent-color:#2563eb;flex:none}label:has(:checked){border-color:#3b82f6;background:#e4efff}button{border-radius:8px;padding:.45rem .7rem;background:#eff6ff;font-size:.9rem}button:hover{filter:brightness(.94)}summary{padding:.7rem 0;cursor:pointer}.analysis p{margin:.6rem 0 0;line-height:1.9}.bar,.tools{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.bar{position:sticky;top:80px;z-index:10;justify-content:space-between;padding:.5rem .8rem;box-shadow:0 4px 10px #1231;font-size:.9rem}.star{letter-spacing:1px;color:#b45309}.s5{color:#047857}.s4{color:#2563eb}.s1{color:#be123c}progress{width:38%}#match{font-size:1.12rem;font-weight:600}#score{margin:.6rem 0}#read{position:fixed;top:0;left:0;height:3px;background:#3b82f6;z-index:60}#quiz{--good:#166534;--bad:#b91c1c;--guess:#1d4ed8;--green:#dcfce7;--red:#fee2e2;--blue:#dbeafe}
+@media(prefers-color-scheme:dark){#quiz{--good:#86efac;--bad:#fca5a5;--guess:#93c5fd;--green:#123c30;--red:#491f2b;--blue:#172f59}}
+#quiz output:not(:empty){display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem;font-weight:600;font-size:.92rem}
+#quiz output span,#quiz .ai-tag{padding:.3rem .6rem;border-radius:.45rem}
+#quiz .right{color:var(--good);background:var(--green);border-color:var(--good);accent-color:var(--good)}
+#quiz .wrong{color:var(--bad);background:var(--red);border-color:var(--bad);accent-color:var(--bad)}
+#quiz .guess,#quiz .ai-tag{background:var(--blue);color:var(--guess)}
+#quiz label input{accent-color:inherit}#quiz .ai-tag{margin-left:auto;white-space:nowrap;font-size:.78rem;font-weight:600;padding:.12rem .38rem;border:1px solid currentColor}#sheet{font-size:clamp(.82rem,3.4vw,1rem)}
 @media(max-width:540px){header nav{font-size:.8rem}header nav ul{gap:.7rem}header nav li{margin:0!important}fieldset,.box{padding:.8rem}.bar{top:80px}label{font-size:.94rem}}
 @media(prefers-color-scheme:dark){fieldset,.box,.bar{background:#1f2937;border-color:#374151}label{background:#111827}button,label:has(:checked){background:#193761}legend span,.bar a,#next,summary,button,.s4{color:#93c5fd}.star{color:#fbbf24}.star.s5{color:#6ee7b7}.star.s4{color:#93c5fd}.star.s1{color:#fda4af}}
 </style>
 <script>
 const ai='BACCABCBABCAABBBCABC';
 const official='BACBAACBABCAABABCABC';
-function feedback(i,v){return v?`${v===official[i]?'✓ 答对':'✗ 答错'} · 你选 ${v} · AI 预测 ${ai[i]} · 正确答案 ${official[i]}`:''}
+function feedback(i,v){if(!v)return '';const ok=v===official[i];return `<span class="${ok?'right':'wrong'}">${ok?'✓ 答对':'✗ 答错'} · 你选 ${v}</span><span class="guess">AI 预测 ${ai[i]}</span><span class="right">正确答案 ${official[i]}</span>`}
 function compare(p,key){return Array.from(key,(v,i)=>p[i]===v).filter(Boolean).length}
 window.addEventListener('DOMContentLoaded',()=>{
 const $=id=>document.getElementById(id), quiz=$('quiz'),fields=[...quiz.querySelectorAll('fieldset')],valid=/^[ABC]{20}$/.test(official);
@@ -89,7 +96,13 @@ function update(){const p=fields.map((f,i)=>quiz.elements['q'+(i+1)].value),n=p.
  $('count').textContent=`已答 ${n} / 20`;
  const same=compare(p,ai);$('match').textContent=done?`一致率 ${same*5}% · ${same} 题相同，${20-same} 题不同。一致率不代表正确率。`:`还有 ${20-n} 题，答完后显示与 AI 的一致率。`;
  $('next').textContent=done?'回看选择 ↑':'跳到第一道未答题 ↑';
- if(valid){$('score').textContent=done?`你的成绩：${compare(p,official)*1.5} / 30，正确率 ${compare(p,official)*5}%。AI：${compare(ai,official)*1.5} / 30，正确率 ${compare(ai,official)*5}%。`:'答完 20 题后显示总分。';fields.forEach((f,i)=>f.querySelector('output').textContent=feedback(i,p[i]))}
+ if(valid){$('score').textContent=done?`你的成绩：${compare(p,official)*1.5} / 30，正确率 ${compare(p,official)*5}%。AI：${compare(ai,official)*1.5} / 30，正确率 ${compare(ai,official)*5}%。`:'答完 20 题后显示总分。';fields.forEach((f,i)=>{
+ const out=f.querySelector('output'),v=p[i];if(out.dataset.choice===v)return;out.dataset.choice=v;
+ out.innerHTML=feedback(i,v);
+ f.querySelectorAll('label').forEach(label=>{const k=label.querySelector('input').value;
+ label.classList.toggle('right',!!v&&k===official[i]);label.classList.toggle('wrong',k===v&&v!==official[i]);
+ label.querySelector('.ai-tag')?.remove();if(v&&k===ai[i]){const tag=document.createElement('span');tag.className='ai-tag';tag.textContent='AI 预测';label.append(tag)}
+ });})}
  progress()}
 $('next').onclick=e=>{e.preventDefault();const f=fields.find(f=>!f.querySelector(':checked'))||fields[0];f.scrollIntoView();(f.querySelector(':checked')||f.querySelector('input')).focus({preventScroll:true})};
 function toggle(open){document.querySelectorAll('.analysis').forEach(d=>d.open=open)}
