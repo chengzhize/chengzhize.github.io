@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>英语听力，但是禁止听 - 安卓学校</title>
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        primary: '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-balance {
+                text-wrap: balance;
+            }
+            .prose-custom {
+                @apply max-w-none text-gray-800 dark:text-gray-200 leading-relaxed;
+            }
+            .prose-custom h2 {
+                @apply text-2xl font-bold mt-10 mb-4 scroll-mt-24;
+            }
+            .prose-custom h3 {
+                @apply text-xl font-semibold mt-8 mb-3 scroll-mt-24;
+            }
+            .prose-custom p {
+                @apply mb-4;
+            }
+            .prose-custom ul, .prose-custom ol {
+                @apply mb-4 pl-6;
+            }
+            .prose-custom li {
+                @apply mb-2;
+            }
+            .prose-custom code {
+                @apply bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded text-sm font-mono;
+            }
+            .prose-custom pre {
+                @apply bg-gray-800 rounded-lg p-4 overflow-x-auto mb-6;
+            }
+            .prose-custom pre code {
+                @apply bg-transparent p-0 text-gray-200;
+            }
+            .toc-link {
+                @apply block py-1 px-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-gray-600 dark:text-gray-400;
+            }
+            .toc-link.active {
+                @apply bg-blue-50 dark:bg-blue-900/30 text-primary font-medium;
+            }
+        }
+    </style>
+<style>
+html{scroll-padding-top:9rem} .prose-custom h2{scroll-margin-top:0!important}header nav ul{flex-wrap:wrap}article{overflow-wrap:anywhere}fieldset,.box,.bar{background:white;border:1px solid #dbe3ef;border-radius:14px;margin:1.3rem 0;padding:1.1rem;min-width:0}fieldset{padding-top:.6rem;margin-top:2rem}legend{font-weight:600;padding:0 .4rem;max-width:100%}legend span,.bar a,#next,summary,button{color:#1d4ed8;font-weight:500}label{display:flex;align-items:baseline;gap:.6em;cursor:pointer;padding:.7rem;border-radius:8px;margin:.25rem 0;background:#f5f7fa;border:1px solid transparent}input,progress{accent-color:#2563eb;flex:none}label:has(:checked){border-color:#3b82f6;background:#e4efff}button{border-radius:8px;padding:.45rem .7rem;background:#eff6ff;font-size:.9rem}button:hover{filter:brightness(.94)}summary{padding:.7rem 0;cursor:pointer}.analysis p{margin:.6rem 0 0;line-height:1.9}.bar,.tools{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.bar{position:sticky;top:80px;z-index:10;justify-content:space-between;padding:.5rem .8rem;box-shadow:0 4px 10px #1231;font-size:.9rem}.star{letter-spacing:1px;color:#b45309}.s5{color:#047857}.s4{color:#2563eb}.s1{color:#be123c}progress{width:38%}#match{font-size:1.12rem;font-weight:600}#score{margin:.6rem 0}#read{position:fixed;top:0;left:0;height:3px;background:#3b82f6;z-index:60}output{font-weight:bold}#sheet{font-size:clamp(.82rem,3.4vw,1rem)}
+@media(max-width:540px){header nav{font-size:.8rem}header nav ul{gap:.7rem}header nav li{margin:0!important}fieldset,.box{padding:.8rem}.bar{top:80px}label{font-size:.94rem}}
+@media(prefers-color-scheme:dark){fieldset,.box,.bar{background:#1f2937;border-color:#374151}label{background:#111827}button,label:has(:checked){background:#193761}legend span,.bar a,#next,summary,button,.s4{color:#93c5fd}.star{color:#fbbf24}.star.s5{color:#6ee7b7}.star.s4{color:#93c5fd}.star.s1{color:#fda4af}}
+</style>
+<script>
+const ai='BACCABCBABCAABBBCABC';
+const official=''; // 公布后填入连续 20 个 A/B/C
+function compare(p,key){return Array.from(key,(v,i)=>p[i]===v).filter(Boolean).length}
+window.addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id), quiz=$('quiz'),fields=[...quiz.querySelectorAll('fieldset')],valid=/^[ABC]{20}$/.test(official);
+const read=document.createElement('div');read.id='read';document.body.append(read);
+function progress(){read.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
+window.addEventListener('scroll',progress,{passive:true});window.addEventListener('resize',progress);document.addEventListener('toggle',progress,true);
+function update(){const p=fields.map((f,i)=>quiz.elements['q'+(i+1)].value),n=p.filter(Boolean).length,done=n===20;
+ $('count').textContent=`已答 ${n} / 20`;
+ const same=compare(p,ai);$('match').textContent=done?`一致率 ${same*5}% · ${same} 题相同，${20-same} 题不同。一致率不代表正确率。`:`还有 ${20-n} 题，答完后显示与 AI 的一致率。`;
+ $('next').textContent=done?'回看选择 ↑':'跳到第一道未答题 ↑';
+ if(valid){$('score').textContent=done?`你的成绩：${compare(p,official)*1.5} / 30，正确率 ${compare(p,official)*5}%。AI：${compare(ai,official)*1.5} / 30，正确率 ${compare(ai,official)*5}%。`:'答完后显示成绩与标准答案。';fields.forEach((f,i)=>f.querySelector('output').textContent=done?`标准答案 ${official[i]} · ${p[i]===official[i]?'答对':'答错'}`:'')}
+ progress()}
+$('next').onclick=e=>{e.preventDefault();const f=fields.find(f=>!f.querySelector(':checked'))||fields[0];f.scrollIntoView();(f.querySelector(':checked')||f.querySelector('input')).focus({preventScroll:true})};
+function toggle(open){document.querySelectorAll('.analysis').forEach(d=>d.open=open)}
+$('expand').onclick=()=>toggle(true);$('fold').onclick=()=>toggle(false);
+$('reset').onclick=()=>{if(confirm('清空所有选择并收起分析？')){quiz.reset();document.querySelectorAll('details').forEach(d=>d.open=false);update();$('play').scrollIntoView()}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(ai);$('copy').textContent='已复制'}catch{$('copy').textContent='请长按或选中上方答案复制'}};
+quiz.addEventListener('change',update);window.addEventListener('pageshow',update);update();
+});
+</script></head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 min-h-screen">
+
+    
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            
+            <a href="/blog/" class="text-xl font-bold text-primary">
+                <div class="flex items-center gap-3">
+                    <img src="/favicon.ico" class="w-12 h-12 object-contain" alt="图标">
+                    <span>返回</span>
+                </div>
+            </a>
+            
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="/" class="hover:text-primary transition-colors">安卓学校官网</a></li>
+                    <li><a href="/blog/about.html" class="hover:text-primary transition-colors">关于</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    
+    <div class="container mx-auto px-4 py-12">
+        <div class="flex flex-col lg:flex-row gap-8">
+
+            
+            <article class="lg:w-3/4 min-w-0">
+
+                
+                <div class="mb-8">
+                    <a href="index.html" class="inline-flex items-center text-primary hover:underline mb-4">
+                        ← 返回目录
+                    </a>
+                    
+                    <h1 class="text-3xl md:text-4xl font-bold mb-4 text-balance">英语听力，但是禁止听</h1>
+                    
+                    <div class="flex items-center text-gray-500 dark:text-gray-400">
+                        <span>发布于 2026-12-29</span>
+                        <span class="mx-2">•</span>
+                        <span>阅读时间：约 12 分钟</span>
+                    </div>
+                    
+                    <div class="mt-6 p-5 bg-blue-50/50 dark:bg-blue-900/20 border-l-4 border-primary rounded-r-lg italic text-gray-700 dark:text-gray-300">
+                        <p class="mb-0 leading-relaxed">听说有人让 gpt6.3-astra 做英语听力，连题干都没给，光看选项就答对了 76%。我想着，要不我也试试？</p></div></div>
+<div class="prose-custom">
+<h2 id="start">先说好，谁都不许听</h2>
+<p>76% 是我听来的，没见到那次的试卷和评分记录。我这次还给 AI 放宽了点条件：<strong>题干可以看，选项也可以看，唯独听力不能听。</strong>所以这不是对那次成绩的复现。</p>
+<p>我给 AI 发了两张试卷照片，附上一句话：“我会给你一份听力试题并且不提供音频也不提供文本，请你推测听力答案。”这里的文本指听力原文。20 道题，每题 1.5 分，满分 30 分。</p>
+<div class="flex gap-4 text-center text-sm"><a class="flex-1 text-primary" href="listening-01.webp" target="_blank" rel="noopener"><img class="rounded-lg w-full h-48 object-cover object-top mb-2" src="listening-01.webp" alt="试卷第1页">第 1–10 题 · 查看大图 ↗</a><a class="flex-1 text-primary" href="listening-02.webp" target="_blank" rel="noopener"><img class="rounded-lg w-full h-48 object-cover object-top mb-2" src="listening-02.webp" alt="试卷第2页">第 11–20 题 · 查看大图 ↗</a></div>
+<h2 id="play">轮到你了</h2><p>先选一个答案，再展开看 AI 怎么猜。想公平地比一次，就等做完再看解析。AI 会把同一段材料里的题目串起来，找同义表达，再用常识补全场景。<strong>解析中的情节都是假设，星级只表示主观把握。</strong></p>
+<div class="bar"><span id="count">已答 0 / 20</span><a href="#result">看结果 ↓</a><button id="reset">重做</button></div>
+<div class="tools"><button id="expand">展开全部分析</button><button id="fold">收起全部分析</button></div>
+<noscript>请启用 JavaScript 以计算一致率。逐题分析仍可展开。</noscript><form id="quiz"><h3 id="g1">第一节 · 五段短对话</h3><fieldset><legend><span>01</span> Why is Gary standing outside?</legend><label><input name="q1" type="radio" value="A"><b>A.</b> To wait for someone.</label><label><input name="q1" type="radio" value="B"><b>B.</b> To avoid a kind of smell.</label><label><input name="q1" type="radio" value="C"><b>C.</b> To stay away from the heat.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 A</strong>　<span class="star s3" aria-label="把握 3 星">★★★☆☆</span><p>等人、躲热都很常见，偏偏 B 写了 a kind of smell，没说到底是什么味。我猜这可能是对某种具体气味的概括。比如有人以为 Gary 在等人，其实他是出来躲油漆味的。油漆味只是举例，并非原文。</p></details><output></output></fieldset>
+<fieldset><legend><span>02</span> What is the woman’s main concern about planting bamboo?</legend><label><input name="q2" type="radio" value="A"><b>A.</b> It might grow out of control.</label><label><input name="q2" type="radio" value="B"><b>B.</b> It is expensive to maintain.</label><label><input name="q2" type="radio" value="C"><b>C.</b> It will attract too many birds.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 A　备选 B</strong>　<span class="star s5" aria-label="把握 5 星">★★★★★</span><p>有些竹子会沿地下茎向外扩散，种一小片，过些日子可能长满院子。grow out of control 可以概括 spread everywhere 或 take over the garden。生活常识把我推向 A，但不能证明她本人担心的就是这件事。</p></details><output></output></fieldset>
+<fieldset><legend><span>03</span> How does the man feel now?</legend><label><input name="q3" type="radio" value="A"><b>A.</b> Worried.</label><label><input name="q3" type="radio" value="B"><b>B.</b> Confused.</label><label><input name="q3" type="radio" value="C"><b>C.</b> Relieved.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 C　备选 A</strong>　<span class="star s2" aria-label="把握 2 星">★★☆☆☆</span><p>我押在 now 上。假如男士开始很担心，后来听到好消息，Worried 描述的就是之前的心情，最后才是 Relieved。不过 now 也可能只是普通的时间状语，题目没交代情绪往哪个方向变。</p></details><output></output></fieldset>
+<fieldset><legend><span>04</span> What is the relationship between the speakers?</legend><label><input name="q4" type="radio" value="A"><b>A.</b> Colleagues.</label><label><input name="q4" type="radio" value="B"><b>B.</b> Salesperson and customer.</label><label><input name="q4" type="radio" value="C"><b>C.</b> Tailor and client.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 C　备选 B</strong>　<span class="star s2" aria-label="把握 2 星">★★☆☆☆</span><p>B 和 C 都可能发生在服装店。如果谈的是改袖长、收裤脚或什么时候来取改好的衣服，就更像裁缝和顾客。我猜 C，但仅仅谈尺码和试穿，选 B 也说得通。</p></details><output></output></fieldset>
+<fieldset><legend><span>05</span> How much will the woman pay for her phone?</legend><label><input name="q5" type="radio" value="A"><b>A.</b> £125.</label><label><input name="q5" type="radio" value="B"><b>B.</b> £150.</label><label><input name="q5" type="radio" value="C"><b>C.</b> £500.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 A　备选 B</strong>　<span class="star s1" aria-label="把握 1 星">★☆☆☆☆</span><p>£500 × 25% = £125，£500 × 30% = £150。要是 £500 是原价，另两个数字都可能是首付款。更麻烦的是，优惠 25% 和只付 25% 完全是两回事。没有听到比例和付款条件，A 纯属猜测。</p></details><output></output></fieldset>
+<h3 id="g6">第 6 段 · 一通电话</h3><fieldset><legend><span>06</span> What is the purpose of the woman’s phone call?</legend><label><input name="q6" type="radio" value="A"><b>A.</b> To apply for a job.</label><label><input name="q6" type="radio" value="B"><b>B.</b> To arrange a meeting.</label><label><input name="q6" type="radio" value="C"><b>C.</b> To interview the salesperson.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 A</strong>　<span class="star s4" aria-label="把握 4 星">★★★★☆</span><p>下一题直接提到 Burton 先生的秘书。秘书通常负责安排日程，所以我猜女士打来是为了预约见面。不过求职者也可能被转接给秘书，不能仅凭这个职位排除 A。</p></details><output></output></fieldset>
+<fieldset><legend><span>07</span> What does the man offer to do for the woman?</legend><label><input name="q7" type="radio" value="A"><b>A.</b> Return her call.</label><label><input name="q7" type="radio" value="B"><b>B.</b> Take a message for her.</label><label><input name="q7" type="radio" value="C"><b>C.</b> Put her through to Mr. Burton’s secretary.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 C　备选 B</strong>　<span class="star s3" aria-label="把握 3 星">★★★☆☆</span><p>沿用上一题的假设：女士想预约，接电话的人自己没法定时间，于是把她转给秘书。若秘书也不在，帮忙留言同样自然。第 6、7 题依赖同一个假设，猜错可能一起错。</p></details><output></output></fieldset>
+<h3 id="g8">第 7 段 · 两周后的安排</h3><fieldset><legend><span>08</span> What does the man suggest doing?</legend><label><input name="q8" type="radio" value="A"><b>A.</b> Having a party.</label><label><input name="q8" type="radio" value="B"><b>B.</b> Shortening the material.</label><label><input name="q8" type="radio" value="C"><b>C.</b> Meeting the companies first.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 C</strong>　<span class="star s4" aria-label="把握 4 星">★★★★☆</span><p>第 9 题有 presentation。假如两人正在准备限时展示，材料太多讲不完，删减内容就很合理。若还在立项阶段，则可能先去见相关公司。</p></details><output></output></fieldset>
+<fieldset><legend><span>09</span> What will the speakers do in two weeks?</legend><label><input name="q9" type="radio" value="A"><b>A.</b> Make a presentation.</label><label><input name="q9" type="radio" value="B"><b>B.</b> Draw some pictures.</label><label><input name="q9" type="radio" value="C"><b>C.</b> Start a project.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 A　备选 C</strong>　<span class="star s4" aria-label="把握 4 星">★★★★☆</span><p>我把 material 和 presentation 连在了一起：现在删减材料、补充插图，两周后正式展示。这里最关键的是 in two weeks，画图和展示都可能在对话里出现，只有音频能把时间对上。</p></details><output></output></fieldset>
+<h3 id="g10">第 8 段 · 兼职经历</h3><fieldset><legend><span>10</span> What did the woman do in her teens?</legend><label><input name="q10" type="radio" value="A"><b>A.</b> A cashier.</label><label><input name="q10" type="radio" value="B"><b>B.</b> A waitress.</label><label><input name="q10" type="radio" value="C"><b>C.</b> A salesperson.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 A</strong>　<span class="star s1" aria-label="把握 1 星">★☆☆☆☆</span><p>后两题的 former jobs 和 temporary job 提示她可能做过多份兼职。收银员、服务员、销售员都符合这个背景，却没有线索把任何一份工作锁定在十几岁。暂选 B。</p></details><output></output></fieldset>
+<fieldset><legend><span>11</span> What does the woman imply about her former jobs?</legend><label><input name="q11" type="radio" value="A"><b>A.</b> They were hard work.</label><label><input name="q11" type="radio" value="B"><b>B.</b> They were suitable for her.</label><label><input name="q11" type="radio" value="C"><b>C.</b> They were not her favorite.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 C　备选 A</strong>　<span class="star s3" aria-label="把握 3 星">★★★☆☆</span><p>imply 让我想到一种间接表达：她靠这些工作挣到了钱，却不想一直干下去。这更接近 C。即使提过工作辛苦，也不一定是在强调辛苦；反过来，辛苦也不等于不喜欢。</p></details><output></output></fieldset>
+<fieldset><legend><span>12</span> What might the woman do later?</legend><label><input name="q12" type="radio" value="A"><b>A.</b> Further her studies.</label><label><input name="q12" type="radio" value="B"><b>B.</b> Look for another temporary job.</label><label><input name="q12" type="radio" value="C"><b>C.</b> Improve her academic performance.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 A　备选 B</strong>　<span class="star s4" aria-label="把握 4 星">★★★★☆</span><p>我猜她回顾兼职经历后，决定继续深造，争取更喜欢的工作。B 可能重复了她过去的经历。C 是提高现阶段的成绩，和 A 的继续求学并不是同一件事。</p></details><output></output></fieldset>
+<h3 id="g13">第 9 段 · 教授的教学方法</h3><fieldset><legend><span>13</span> What is Mary eager to do?</legend><label><input name="q13" type="radio" value="A"><b>A.</b> Improve her teaching effectiveness.</label><label><input name="q13" type="radio" value="B"><b>B.</b> Present the topic in an interesting way.</label><label><input name="q13" type="radio" value="C"><b>C.</b> Build better relationships with students.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 A　备选 B</strong>　<span class="star s4" aria-label="把握 4 星">★★★★☆</span><p>后面连续问教授为什么受欢迎、推荐什么学习方式、书里写了什么。提高教学效果能把这三件事串起来，所以选 A。如果 Mary 一开始只问怎样把某个话题讲得有趣，那更具体的 B 才对。</p></details><output></output></fieldset>
+<fieldset><legend><span>14</span> Why is Professor J. K. Simmons popular?</legend><label><input name="q14" type="radio" value="A"><b>A.</b> His book is a bestseller.</label><label><input name="q14" type="radio" value="B"><b>B.</b> His teaching methods are creative.</label><label><input name="q14" type="radio" value="C"><b>C.</b> He is a senior teacher in the school.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 A</strong>　<span class="star s5" aria-label="把握 5 星">★★★★★</span><p>第 15 题直接追问教授推荐的学习方法，说明教学方法可能正是他的特色。第 16 题能说明他写过书，却不能说明书畅销；资历深也不一定受欢迎。我更看好 B。</p></details><output></output></fieldset>
+<fieldset><legend><span>15</span> Which learning approach does Professor J. K. Simmons suggest?</legend><label><input name="q15" type="radio" value="A"><b>A.</b> Doing research in groups.</label><label><input name="q15" type="radio" value="B"><b>B.</b> Developing learning in pairs.</label><label><input name="q15" type="radio" value="C"><b>C.</b> Focusing on personal study skills.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 A</strong>　<span class="star s3" aria-label="把握 3 星">★★★☆☆</span><p>第 16 题的 student cooperation 让我倾向于合作学习。结对学习既有协作，也给每个人留出了参与空间，所以暂选 B。但小组研究也满足这个条件，A 是很强的备选。要分清两者，最好能听到具体人数或任务。</p></details><output></output></fieldset>
+<fieldset><legend><span>16</span> What does Professor J. K. Simmons’ book mainly focus on?</legend><label><input name="q16" type="radio" value="A"><b>A.</b> Guidance for classroom management.</label><label><input name="q16" type="radio" value="B"><b>B.</b> Student cooperation and individual growth.</label><label><input name="q16" type="radio" value="C"><b>C.</b> Relationships between teachers and students.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 A</strong>　<span class="star s5" aria-label="把握 5 星">★★★★★</span><p>如果教授推荐结对或小组学习，书的主题就很可能是学生如何在合作中成长。B 能同时解释前面的教学创新和合作方式。不过第 15、16 题互相借用了对方的选项，这并不是两份独立证据。</p></details><output></output></fieldset>
+<h3 id="g17">第 10 段 · Ann 的职业故事</h3><fieldset><legend><span>17</span> Who inspired Ann to be a nurse?</legend><label><input name="q17" type="radio" value="A"><b>A.</b> Her father.</label><label><input name="q17" type="radio" value="B"><b>B.</b> Her teachers.</label><label><input name="q17" type="radio" value="C"><b>C.</b> Her cousin.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 C　备选 A</strong>　<span class="star s2" aria-label="把握 2 星">★★☆☆☆</span><p>第 18 题已经让老师承担了学业指导的角色。我猜启发 Ann 选择职业的是家人，比如一位从事护理的表亲。但试卷没有写亲属的职业，也没有可靠依据区分父亲和表亲。</p></details><output></output></fieldset>
+<fieldset><legend><span>18</span> What did Ann’s teachers advise her to do?</legend><label><input name="q18" type="radio" value="A"><b>A.</b> Improve her math.</label><label><input name="q18" type="radio" value="B"><b>B.</b> Practice her English.</label><label><input name="q18" type="radio" value="C"><b>C.</b> Focus on her biology.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 A　备选 C</strong>　<span class="star s2" aria-label="把握 2 星">★★☆☆☆</span><p>生物和护理最容易联系起来，但护理也涉及剂量计算和数据记录。我猜老师建议 Ann 补数学。这个理由只能说明数学有用，不能说明她数学薄弱，生物仍是很有可能的答案。</p></details><output></output></fieldset>
+<fieldset><legend><span>19</span> What does Ann think of learning nursing?</legend><label><input name="q19" type="radio" value="A"><b>A.</b> Effortless.</label><label><input name="q19" type="radio" value="B"><b>B.</b> Challenging.</label><label><input name="q19" type="radio" value="C"><b>C.</b> Enjoyable.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 B　备选 C</strong>　<span class="star s4" aria-label="把握 4 星">★★★★☆</span><p>学习护理要掌握专业知识，也要反复练习操作。我猜独白的转折是学习时很有挑战，工作后却觉得值得。Challenging 和 Enjoyable 可以同时成立，缺的是 Ann 本人强调哪一点。</p></details><output></output></fieldset>
+<fieldset><legend><span>20</span> What does Ann value most about her job?</legend><label><input name="q20" type="radio" value="A"><b>A.</b> The high pay.</label><label><input name="q20" type="radio" value="B"><b>B.</b> The career prospects.</label><label><input name="q20" type="radio" value="C"><b>C.</b> The sense of fulfillment.</label><details class="analysis"><summary>查看 AI 的答案与分析</summary><strong>推测 C　备选 B</strong>　<span class="star s5" aria-label="把握 5 星">★★★★★</span><p>如果 Ann 最后讲的是看到病人康复、觉得自己帮到了别人，那么 the sense of fulfillment 就是很贴切的概括。工资和发展前景也可能被提到，但题目问的是 most。我押 C，等答案来检验这个职业故事的结尾。</p></details><output></output></fieldset>
+</form><h2 id="result">你和 AI 猜到一块儿了吗？</h2><div class="box"><div id="match" aria-live="polite">答完 20 题后显示一致率。</div><div id="score">标准答案待公布，目前不判对错。</div><a id="next" href="#play">继续答题 ↑</a></div>
+<h2 id="review">AI 交卷了</h2><details class="box"><summary>展开 AI 答题卡与把握统计（含剧透）</summary><pre id="sheet">01–05    B  A  C  C  A
+06–10    B  C  B  A  B
+11–15    C  A  A  B  B
+16–20    B  C  A  B  C</pre><button id="copy">复制 20 个答案</button><h3>哪些题最有把握？</h3><div><span class="star s5">★★★★★</span>　4 题：2、14、16、20</div><div><span class="star s4">★★★★☆</span>　6 题：6、8、9、12、13、19</div><div><span class="star s3">★★★☆☆</span>　4 题：1、7、11、15</div><div><span class="star s2">★★☆☆☆</span>　4 题：3、4、17、18</div><div><span class="star s1">★☆☆☆☆</span>　2 题：5、10</div><h3>答案分布</h3><div>A　<progress max="20" value="6"></progress>　6 题 · 30%</div><div>B　<progress max="20" value="8"></progress>　8 题 · 40%</div><div>C　<progress max="20" value="6"></progress>　6 题 · 30%</div><p>第 14 到 16 题连选三个 B。我把它们留了下来，没为了让字母分布好看而改答案。</p></details>
+<h2 id="chance">跟随机猜比呢？</h2><p>每道题从三个选项里等概率随机选一个，平均能答对 20 ÷ 3 ≈ 6.67 题，折合 <strong>10 分</strong>。这是反复随机作答的平均值，不是每次都能拿到的分数。单次超过 10 分，也不足以证明这套方法稳定有效。</p><p>我最想看的是第 15、16 题：AI 用第 16 题猜第 15 题，又用第 15 题解释第 16 题。听起来挺顺，可万一两道题的干扰项也能互相照应呢？</p><p>等标准答案到了，先看分数，再看看那四道五星题到底靠不靠谱。</p></div></article>
+
+            
+            <aside class="lg:w-1/4 shrink-0 hidden lg:block">
+                <div class="sticky top-24 bg-white dark:bg-gray-800 rounded-lg p-4 shadow-sm">
+                    <h3 class="text-lg font-semibold mb-4 border-b pb-2">文章目录</h3>
+                    
+                    <nav class="space-y-1 text-sm max-h-[65vh] overflow-auto"><a class="toc-link" href="#start">实验起因与试卷</a><a class="toc-link" href="#play">互动答题</a><a class="toc-link" href="#g1">第一节 · 五段短对话</a><a class="toc-link" href="#g6">第 6 段 · 一通电话</a><a class="toc-link" href="#g8">第 7 段 · 两周后的安排</a><a class="toc-link" href="#g10">第 8 段 · 兼职经历</a><a class="toc-link" href="#g13">第 9 段 · 教授的教学方法</a><a class="toc-link" href="#g17">第 10 段 · Ann 的职业故事</a><a class="toc-link" href="#result">我的结果</a><a class="toc-link" href="#review">AI 答题卡</a><a class="toc-link" href="#chance">随机猜能得几分？</a></nav>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    
+    <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-8 mt-12">
+        <div class="container mx-auto px-4 text-center text-gray-500 dark:text-gray-400 text-sm">
+            <p>© 2026 安卓学校非官方</p>
+        </div>
+    </footer>
+
+    
+    <script>
+        (function() {
+            const tocLinks = document.querySelectorAll('.toc-link');
+            const sections = Array.from(tocLinks).map(link => {
+                const id = link.getAttribute('href').substring(1);
+                return document.getElementById(id);
+            }).filter(Boolean);
+
+            function updateActiveLink() {
+                let currentIndex = -1;
+                const scrollPos = window.scrollY + 150; // 偏移量
+                for (let i = 0; i < sections.length; i++) {
+                    const section = sections[i];
+                    if (section && section.offsetTop <= scrollPos) {
+                        currentIndex = i;
+                    } else {
+                        break;
+                    }
+                }
+                tocLinks.forEach((link, idx) => {
+                    if (idx === currentIndex) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+            }
+            window.addEventListener('scroll', updateActiveLink);
+            window.addEventListener('resize', updateActiveLink);
+            updateActiveLink();
+        })();
+    </script>
+</body>
+</html>
