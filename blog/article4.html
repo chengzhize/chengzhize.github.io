@@ -111,7 +111,7 @@ $('reset').onclick=()=>{if(confirm('清空所有选择并收起分析？')){quiz
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(ai);$('copy').textContent='已复制'}catch{$('copy').textContent='请长按或选中上方答案复制'}};
 quiz.addEventListener('change',update);window.addEventListener('pageshow',update);update();
 });
-</script></head>
+</script><link rel="stylesheet" href="../summer26/campus.css"></head>
 <body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 min-h-screen">
 
     
