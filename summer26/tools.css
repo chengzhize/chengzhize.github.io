@@ -1,0 +1,5 @@
+@media screen {
+body:has(>.app),body:has(>.container>.dual-zone),body:has(>.container),body:has(>.app-container){background:linear-gradient(115deg,#081b35eb,#142446ae),url(summer.webp) center/cover fixed}
+body.light-theme:has(>.app-container),.light-theme body:has(>.app-container){background:linear-gradient(115deg,#f0f9ffef,#eaf5ffcb),url(summer.webp) center/cover fixed}
+body>.container{background:#101b32ed;border:1px solid #acdcff44}body>.app .panel{background:#12243b;border-color:#375074}body>.app .btn.primary{background:linear-gradient(110deg,#275cc4,#08739e)}body>.app-container .header{border-radius:20px}body>.app-container{--gradient:linear-gradient(115deg,#83c5ff,#ffb2ce);--gradient-btn:linear-gradient(120deg,#3269cf,#8052b7)}
+}
